@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-06T00:00:00.000Z",
+  "title": "Design System: LTCard",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Teal Institucional",
+        "canonical": "oklch(47% 0.07 170)",
+        "tonalRamp": [
+          "oklch(15% 0.03 170)",
+          "oklch(24% 0.045 170)",
+          "oklch(33% 0.06 170)",
+          "oklch(41% 0.07 170)",
+          "oklch(47% 0.07 170)",
+          "oklch(62% 0.08 170)",
+          "oklch(78% 0.06 170)",
+          "oklch(93% 0.02 170)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(21% 0.03 255)",
+        "tonalRamp": [
+          "oklch(10% 0.015 255)",
+          "oklch(21% 0.03 255)",
+          "oklch(30% 0.03 255)",
+          "oklch(40% 0.025 255)",
+          "oklch(52% 0.02 255)",
+          "oklch(66% 0.015 255)",
+          "oklch(82% 0.008 255)",
+          "oklch(97% 0.003 255)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "oklch(96.5% 0.004 255)",
+        "tonalRamp": [
+          "oklch(20% 0.01 255)",
+          "oklch(32% 0.01 255)",
+          "oklch(45% 0.008 255)",
+          "oklch(60% 0.006 255)",
+          "oklch(75% 0.005 255)",
+          "oklch(88% 0.004 255)",
+          "oklch(96.5% 0.004 255)",
+          "oklch(100% 0 255)"
+        ]
+      },
+      "monolith": {
+        "role": "tertiary",
+        "displayName": "Monolith Near-Black",
+        "canonical": "oklch(6% 0 0)",
+        "tonalRamp": [
+          "oklch(6% 0 0)",
+          "oklch(10% 0 0)",
+          "oklch(18% 0 0)",
+          "oklch(30% 0 0)",
+          "oklch(45% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(80% 0 0)",
+          "oklch(96% 0 0)"
+        ]
+      },
+      "accent-neon": {
+        "role": "tertiary",
+        "displayName": "Verde-Neon de Sinal",
+        "canonical": "oklch(86% 0.29 150)",
+        "tonalRamp": [
+          "oklch(20% 0.1 150)",
+          "oklch(32% 0.15 150)",
+          "oklch(45% 0.2 150)",
+          "oklch(58% 0.24 150)",
+          "oklch(72% 0.28 150)",
+          "oklch(86% 0.29 150)",
+          "oklch(92% 0.22 150)",
+          "oklch(97% 0.1 150)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "H1 de hero, só em Bricolage Grotesque." },
+      "headline": { "displayName": "Headline", "purpose": "H2 de seção (SectionHeading)." },
+      "body": { "displayName": "Body", "purpose": "Parágrafos de leitura, corpo geral, 65–75ch." },
+      "label": { "displayName": "Label", "purpose": "Eyebrow uppercase e labels de Pill." }
+    },
+    "shadows": [
+      { "name": "soft", "value": "0 1px 2px rgba(14,23,38,0.04), 0 8px 24px -12px rgba(14,23,38,0.12)", "purpose": "Elevação padrão de cards e botões em repouso/hover leve." },
+      { "name": "lift", "value": "0 1px 2px rgba(14,23,38,0.05), 0 18px 48px -20px rgba(14,23,38,0.22)", "purpose": "Hover de botões primários e cards em destaque." },
+      { "name": "monolith-glow", "value": "0 0 20px rgba(0,255,102,0.3)", "purpose": "CTA principal do hero institucional (registro Monolith)." }
+    ],
+    "motion": [
+      { "name": "ease-out-soft", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Easing padrão de hover, reveal e transições de estado." },
+      { "name": "fade-up", "value": "translateY(22px) → none, opacity 0 → 1, 0.8s", "purpose": "Entrada do hero no load (acima da dobra)." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "CTA de maior peso neutro (ex.: 'Solicitar Demonstração').",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Solicitar Demonstração</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 9999px; background: #0e1726; color: #ffffff; font-size: 14px; font-weight: 500; box-shadow: 0 1px 2px rgba(14,23,38,0.04), 0 8px 24px -12px rgba(14,23,38,0.12); transition: background-color 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s cubic-bezier(0.22,1,0.36,1); text-decoration: none; } .ds-btn-primary:hover { background: #26303f; box-shadow: 0 1px 2px rgba(14,23,38,0.05), 0 18px 48px -20px rgba(14,23,38,0.22); } .ds-btn-primary:focus-visible { outline: 2px solid #0e7361; outline-offset: 2px; }"
+    },
+    {
+      "name": "Accent Button",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "CTA de conversão de maior prioridade (Teal Institucional).",
+      "html": "<a class=\"ds-btn-accent\" href=\"#\">Falar com Especialista</a>",
+      "css": ".ds-btn-accent { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 9999px; background: #0e7361; color: #ffffff; font-size: 14px; font-weight: 500; box-shadow: 0 1px 2px rgba(14,23,38,0.04), 0 8px 24px -12px rgba(14,23,38,0.12); transition: background-color 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s cubic-bezier(0.22,1,0.36,1); text-decoration: none; } .ds-btn-accent:hover { background: #0a5749; box-shadow: 0 1px 2px rgba(14,23,38,0.05), 0 18px 48px -20px rgba(14,23,38,0.22); } .ds-btn-accent:focus-visible { outline: 2px solid #0e7361; outline-offset: 2px; }"
+    },
+    {
+      "name": "Pill / Eyebrow Chip",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "Chip de destaque usado em labels e badges de recurso.",
+      "html": "<span class=\"ds-pill\"><span class=\"ds-pill-dot\"></span>Plataforma de gestão de cartões</span>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 9999px; border: 1px solid #e5e8ec; background: #ffffff; color: #26303f; font-size: 12px; font-weight: 500; } .ds-pill-dot { width: 6px; height: 6px; border-radius: 9999px; background: #0e7361; }"
+    },
+    {
+      "name": "Feature Card",
+      "kind": "card",
+      "refersTo": "card-default",
+      "description": "Card padrão de recurso: ícone, título e descrição curta.",
+      "html": "<div class=\"ds-feature-card\"><span class=\"ds-feature-icon\">&#10003;</span><h3 class=\"ds-feature-title\">Conciliação Inteligente</h3><p class=\"ds-feature-desc\">Cruzamento automático de recebíveis e antecipação em tempo real.</p></div>",
+      "css": ".ds-feature-card { border: 1px solid #e5e8ec; background: #ffffff; border-radius: 16px; padding: 24px; transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s; } .ds-feature-card:hover { border-color: #d4d9e0; background: #f6f7f9; box-shadow: 0 1px 2px rgba(14,23,38,0.04), 0 8px 24px -12px rgba(14,23,38,0.12); } .ds-feature-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: #f6f7f9; color: #0e7361; margin-bottom: 20px; font-size: 18px; } .ds-feature-title { font-size: 16px; font-weight: 600; color: #0e1726; margin: 0; } .ds-feature-desc { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: #56606f; }"
+    },
+    {
+      "name": "Spotlight Card",
+      "kind": "custom",
+      "description": "Card com glow radial na cor do acento que segue o cursor (JS atualiza --mx/--my); fallback estático mostrado no hover.",
+      "html": "<div class=\"ds-spotlight-card\"><span class=\"ds-spotlight-glow\"></span><p class=\"ds-spotlight-label\">Passe o cursor para acender o sinal</p></div>",
+      "css": ".ds-spotlight-card { position: relative; border: 1px solid #e5e8ec; background: #ffffff; border-radius: 16px; padding: 24px; overflow: hidden; } .ds-spotlight-glow { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.35s ease; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(14,115,97,0.16), transparent 62%); } .ds-spotlight-card:hover .ds-spotlight-glow { opacity: 1; } .ds-spotlight-label { position: relative; margin: 0; font-size: 14px; color: #56606f; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "description": "Campo de texto padrão (ex.: formulário de login/contato).",
+      "html": "<input class=\"ds-input\" type=\"email\" placeholder=\"voce@empresa.com\" />",
+      "css": ".ds-input { width: 100%; border: 1px solid #e5e8ec; background: #ffffff; border-radius: 12px; padding: 10px 16px; font-size: 14px; color: #0e1726; transition: border-color 0.2s, box-shadow 0.2s; } .ds-input::placeholder { color: #646d7c; } .ds-input:focus { outline: none; border-color: #0e7361; box-shadow: 0 0 0 4px rgba(14,115,97,0.2); }"
+    },
+    {
+      "name": "Nav Item",
+      "kind": "nav",
+      "description": "Item de navegação desktop do header fixo.",
+      "html": "<a class=\"ds-nav-item ds-nav-item-active\" href=\"#\">Soluções</a>",
+      "css": ".ds-nav-item { display: inline-flex; align-items: center; padding: 8px 12px; border-radius: 9999px; font-size: 14px; color: #56606f; text-decoration: none; transition: background-color 0.2s, color 0.2s; } .ds-nav-item:hover { background: #f6f7f9; color: #0e1726; } .ds-nav-item-active { color: #0e1726; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Sala de Controle Silenciosa (The Quiet Control Room)",
+    "overview": "O sistema fala pouco e mostra muito: uma superfície neutra grafite/branco que só levanta a voz através de um único acento — o Teal Institucional — e de sinais operacionais ao vivo (TPV em contagem, feeds de conciliação, equalizadores de monitoramento, um chip de risco 'caindo' no filtro de compliance). A confiança não é declarada em texto grande; é demonstrada em dado. Este é um sistema de infraestrutura B2B, não um app de consumo: densidade de informação é aceitável quando a hierarquia tipográfica e o espaçamento seguem claros.\n\nO sistema rejeita explicitamente a estética de fintech de consumo (roxo, gradientes vibrantes, tom lúdico), os clichês de 'AI slop' em SaaS genérico (gradiente em texto, cards idênticos, eyebrows numerados em toda seção, glassmorphism decorativo) e o visual burocrático de banco tradicional (azul corporativo pesado, ícones datados). Existe um segundo registro, mais dramático — o 'Monolith', reservado à seção institucional — que empresta peso e escala ao discurso da marca através de um near-black absoluto e um único acento neon; ele nunca vaza para o resto do site, onde a disciplina de 'um acento só' permanece a regra.",
+    "keyCharacteristics": [
+      "Neutros grafite/branco como superfície; um único acento teal como sinal",
+      "Dado ao vivo (contadores, feeds, equalizadores) no lugar de alegações genéricas",
+      "Tipografia display com caráter (Bricolage Grotesque) sobre corpo neutro (Inter)",
+      "Sombras suaves e raras, nunca decorativas",
+      "Motion como comunicação de estado, sempre com fallback para reduced-motion",
+      "Um segundo registro 'Monolith' (near-black + neon), só na seção institucional"
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "O Teal Institucional é a única cor viva no registro padrão do site; se uma tela parece 'colorida', o acento está sendo usado demais.", "section": "colors" },
+      { "name": "The Registry Split Rule", "body": "Teal Institucional e Verde-Neon de Sinal nunca coexistem na mesma composição — cada um pertence a um registro (padrão vs. Monolith institucional), não aos dois.", "section": "colors" },
+      { "name": "The Display-Once Rule", "body": "Bricolage Grotesque aparece só em h1/h2; todo o resto (labels, corpo, UI) fica em Inter — a fonte de caráter nunca vira fonte de trabalho.", "section": "typography" },
+      { "name": "The Response-Only Rule", "body": "Nenhuma superfície carrega sombra em repouso por padrão; sombra é sempre uma resposta a estado (hover, foco, destaque ativo).", "section": "elevation" }
+    ],
+    "dos": [
+      "Do manter o Teal Institucional (#0e7361) como único acento do registro padrão, usado em ≤10% de qualquer tela.",
+      "Do usar pill (rounded-full) em todo botão e chip; rounded-2xl (16px) em cards, nunca acima disso.",
+      "Do mostrar dado ao vivo (contadores, feeds, equalizadores) em vez de apenas declarar recursos em texto.",
+      "Do manter sombra como resposta a hover/foco, nunca em repouso (shadow-soft → shadow-lift).",
+      "Do fornecer alternativa prefers-reduced-motion (crossfade ou estado instantâneo) para toda animação, sem exceção.",
+      "Do manter Verde-Neon de Sinal e o tratamento Monolith isolados na seção institucional — nunca misturar com o Teal Institucional do resto do site."
+    ],
+    "donts": [
+      "Don't usar paleta de fintech de consumo (roxo, gradientes vibrantes, tom lúdico) — a LTCard vende infraestrutura B2B, não um app de carteira.",
+      "Don't usar clichês de 'AI slop': gradiente em texto (background-clip: text com gradiente), cards idênticos repetidos, eyebrows numerados (01/02/03) em toda seção, glassmorphism decorativo.",
+      "Don't usar visual de banco tradicional engessado: azul corporativo pesado, ícones datados, tom burocrático sem energia técnica.",
+      "Don't usar border-left/border-right colorido como stripe decorativo em cards ou alertas.",
+      "Don't deixar texto muted/faint abaixo de 4.5:1 de contraste contra background/surface — nunca sacrificar legibilidade 'por elegância'.",
+      "Don't aplicar sombra e borda decorativa ao mesmo tempo em um elemento parado; escolha uma resposta de estado, não as duas como decoração."
+    ]
+  }
+}
