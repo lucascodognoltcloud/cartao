@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function InstitucionalPage() {
   return (
     <>
-      <Header />
+      <Header dark />
       <main className="flex-1 bg-[#0a0a0a]">
         <MonolithHero />
         <ScaleMetrics />

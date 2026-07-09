@@ -52,7 +52,7 @@ function SecurityCta() {
 export default function ControleDeAcessoPage() {
   return (
     <>
-      <Header />
+      <Header dark />
       <main className="flex-1 bg-[#010102]">
         <SecurityHero />
         <PermissionMatrix />

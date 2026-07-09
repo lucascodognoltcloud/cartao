@@ -46,7 +46,7 @@ function SilentCta() {
 export default function EstruturaWhiteLabelPage() {
   return (
     <>
-      <Header />
+      <Header dark />
       <main className="flex-1 bg-[#ffffff]">
         <PrismHero />
         <ModularFeatures />

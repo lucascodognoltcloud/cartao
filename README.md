@@ -67,3 +67,4 @@ Próximos comandos sugeridos:
 $impeccable critique home — revisão de UX com pontuação (o projeto nunca foi auditado)
 $impeccable audit — checagem técnica de a11y/performance/responsivo
 $impeccable live — iterar visualmente em uma seção específica no navegador
+

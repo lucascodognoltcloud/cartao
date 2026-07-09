@@ -28,7 +28,7 @@ const NAV = [
   { label: "Suporte", href: "/suporte" },
 ];
 
-export function Header() {
+export function Header({ dark = false }: { dark?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -51,6 +51,11 @@ export function Header() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+  // Antes do scroll a barra é transparente; sobre um hero escuro (dark),
+  // o texto/logo ink de repouso ficaria ilegível — por isso troca para
+  // o tratamento onDark só enquanto ainda não há o fundo bg-background/80.
+  const showLight = dark && !scrolled;
+
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div
@@ -63,7 +68,7 @@ export function Header() {
       >
         <div className="container-page flex h-16 items-center justify-between lg:h-18">
           <Link href="/" className="shrink-0" aria-label="LTCard — início">
-            <Logo />
+            <Logo tone={showLight ? "onDark" : "default"} />
           </Link>
 
           {/* Navegação desktop */}
@@ -74,8 +79,16 @@ export function Header() {
                   <Link
                     href={item.href}
                     className={cn(
-                      "inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm transition-colors hover:bg-surface hover:text-ink",
-                      isActive(item.href) ? "text-ink" : "text-muted"
+                      "inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm transition-colors",
+                      showLight
+                        ? cn(
+                            "hover:bg-white/10 hover:text-white",
+                            isActive(item.href) ? "text-white" : "text-white/70"
+                          )
+                        : cn(
+                            "hover:bg-surface hover:text-ink",
+                            isActive(item.href) ? "text-ink" : "text-muted"
+                          )
                     )}
                   >
                     {item.label}
@@ -109,8 +122,16 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "rounded-full px-3 py-2 text-sm transition-colors hover:bg-surface hover:text-ink",
-                    isActive(item.href) ? "text-ink" : "text-muted"
+                    "rounded-full px-3 py-2 text-sm transition-colors",
+                    showLight
+                      ? cn(
+                          "hover:bg-white/10 hover:text-white",
+                          isActive(item.href) ? "text-white" : "text-white/70"
+                        )
+                      : cn(
+                          "hover:bg-surface hover:text-ink",
+                          isActive(item.href) ? "text-ink" : "text-muted"
+                        )
                   )}
                 >
                   {item.label}
@@ -121,10 +142,19 @@ export function Header() {
 
           {/* CTAs desktop */}
           <div className="hidden items-center gap-2 lg:flex">
-            <Button href="/entrar" variant="ghost" size="sm">
+            <Button
+              href="/entrar"
+              variant="ghost"
+              size="sm"
+              className={showLight ? "text-white hover:bg-white/10" : undefined}
+            >
               Entrar
             </Button>
-            <Button href="/contato" variant="primary" size="sm">
+            <Button
+              href="/contato"
+              variant={showLight ? "onDark" : "primary"}
+              size="sm"
+            >
               Fale Conosco
             </Button>
           </div>
@@ -133,7 +163,10 @@ export function Header() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-surface lg:hidden"
+            className={cn(
+              "inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors lg:hidden",
+              showLight ? "text-white hover:bg-white/10" : "text-ink hover:bg-surface"
+            )}
             aria-label={open ? "Fechar menu" : "Abrir menu"}
             aria-expanded={open}
           >

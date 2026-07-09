@@ -4,12 +4,21 @@ import { cn } from "@/lib/utils";
 export function Logo({
   className,
   showWordmark = true,
+  tone = "default",
 }: {
   className?: string;
   showWordmark?: boolean;
+  tone?: "default" | "onDark";
 }) {
+  const onDark = tone === "onDark";
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
+    <span
+      className={cn(
+        "inline-flex items-center gap-2.5",
+        onDark ? "text-white" : "text-ink",
+        className
+      )}
+    >
       <svg
         viewBox="0 0 32 32"
         className="h-8 w-8"
@@ -23,13 +32,13 @@ export function Logo({
           width="30"
           height="30"
           rx="9"
-          className="fill-ink"
+          className={onDark ? "fill-white" : "fill-ink"}
         />
         <text
           x="16"
           y="21"
           textAnchor="middle"
-          className="fill-white"
+          className={onDark ? "fill-monolith" : "fill-white"}
           style={{
             fontSize: "13px",
             fontWeight: 700,
