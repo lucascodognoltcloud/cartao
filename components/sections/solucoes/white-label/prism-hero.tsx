@@ -4,9 +4,11 @@ import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Building2, Layers, Network, Store } from "lucide-react";
 import { FadeIn } from "@/components/motion";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export function PrismHero() {
+  const reduce = useReducedMotion() ?? false;
+
   return (
     <section className="relative min-h-[90vh] flex flex-col justify-center overflow-hidden bg-[#0a0b0d] text-white pt-32 pb-24 border-b border-white/5">
       {/* Soft background glow */}
@@ -71,8 +73,8 @@ export function PrismHero() {
               {/* Layer 2: White Label */}
               <motion.div 
                 className="absolute inset-x-4 bottom-16 bg-[#1a1c20] border border-white/15 rounded-2xl p-6 sm:p-8 shadow-[0_-20px_40px_-20px_rgba(0,0,0,0.5)] z-20"
-                animate={{ y: [0, -40, -40, 0, 0] }}
-                transition={{ duration: 4.5, ease: "easeInOut", times: [0, 0.11, 0.66, 0.77, 1], repeat: Infinity }}
+                animate={reduce ? { y: 0 } : { y: [0, -40, -40, 0, 0] }}
+                transition={reduce ? undefined : { duration: 4.5, ease: "easeInOut", times: [0, 0.11, 0.66, 0.77, 1], repeat: Infinity }}
               >
                 <div className="flex items-center gap-4 mb-4">
                   <div className="h-10 w-10 rounded-full bg-white/10 flex items-center justify-center">
@@ -88,8 +90,8 @@ export function PrismHero() {
               {/* Layer 3: Operador / Regional */}
               <motion.div 
                 className="absolute inset-x-8 bottom-32 bg-[#1e2025] border border-white/20 rounded-2xl p-6 sm:p-8 shadow-[0_-20px_40px_-20px_rgba(0,0,0,0.5)] z-30"
-                animate={{ y: [0, -80, -80, 0, 0] }}
-                transition={{ duration: 4.5, ease: "easeInOut", times: [0, 0.11, 0.66, 0.77, 1], repeat: Infinity }}
+                animate={reduce ? { y: 0 } : { y: [0, -80, -80, 0, 0] }}
+                transition={reduce ? undefined : { duration: 4.5, ease: "easeInOut", times: [0, 0.11, 0.66, 0.77, 1], repeat: Infinity }}
               >
                 <div className="flex items-center gap-4 mb-4">
                   <div className="h-10 w-10 rounded-full bg-white/15 flex items-center justify-center">
@@ -105,8 +107,8 @@ export function PrismHero() {
               {/* Layer 4: Estabelecimento */}
               <motion.div 
                 className="absolute inset-x-12 bottom-48 bg-[#ffffff] rounded-2xl p-6 sm:p-8 shadow-[0_-20px_40px_-20px_rgba(0,0,0,0.8)] z-40"
-                animate={{ y: [0, -120, -120, 0, 0] }}
-                transition={{ duration: 4.5, ease: "easeInOut", times: [0, 0.11, 0.66, 0.77, 1], repeat: Infinity }}
+                animate={reduce ? { y: 0 } : { y: [0, -120, -120, 0, 0] }}
+                transition={reduce ? undefined : { duration: 4.5, ease: "easeInOut", times: [0, 0.11, 0.66, 0.77, 1], repeat: Infinity }}
               >
                 <div className="flex items-center gap-4">
                   <div className="h-10 w-10 rounded-full bg-[#0a0b0d] flex items-center justify-center">

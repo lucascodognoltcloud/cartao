@@ -140,6 +140,14 @@ Paleta restrita por design: neutros carregam quase toda a superfície, e um
 - **Canvas Bright** (`#fdfdfc`): branco quase puro usado como contraponto
   claro dentro de composições do registro Monolith.
 
+### Signal/Alert (Monitoramento de Risco — apenas chips/badges)
+- **Risco Âmbar** (`amber-400`/`amber-500` do Tailwind, ou equivalente):
+  acento de alerta usado exclusivamente em chips, badges e no elemento
+  `.risk-drop` da página `/solucoes/monitoramento-de-risco`. Não é uma cor
+  de marca — é a convenção semântica reconhecida de "risco/atenção",
+  isolada do registro padrão. **Nunca em CTAs ou botões**, que continuam
+  teal/ink como em qualquer outra página; nunca fora dessa página.
+
 ### Neutral
 - **Background** (`#ffffff`): fundo padrão de página.
 - **Surface** (`#f6f7f9`): fundo de seções alternadas e hover states sutis.
@@ -157,9 +165,13 @@ Paleta restrita por design: neutros carregam quase toda a superfície, e um
 ### Named Rules
 **The One Signal Rule.** O Teal Institucional é a única cor viva no
 registro padrão do site; se uma tela parece "colorida", o acento está sendo
-usado demais. **The Registry Split Rule.** Teal Institucional e Verde-Neon
-de Sinal nunca coexistem na mesma composição — cada um pertence a um
-registro (padrão vs. Monolith institucional), não aos dois.
+usado demais. **The Registry Split Rule.** Teal Institucional, Verde-Neon
+de Sinal e Risco Âmbar nunca coexistem na mesma composição — cada um
+pertence a um registro (padrão / Monolith institucional / Signal-Alert),
+nunca a dois ao mesmo tempo. Páginas de solução individuais **não** ganham
+cor própria por padrão; qualquer exceção precisa estar documentada aqui
+por nome, como o Risco Âmbar acima — nunca um hex solto introduzido ad-hoc
+numa seção.
 
 ## 3. Typography
 
@@ -186,6 +198,15 @@ de peso, não de família concorrente.
 **The Display-Once Rule.** Bricolage Grotesque aparece só em h1/h2; todo o
 resto (labels, corpo, UI) fica em Inter — a fonte de caráter nunca vira
 fonte de trabalho.
+
+**The Data Register (exceção documentada).** JetBrains Mono, carregada
+localmente (via `next/font/google` dentro do arquivo da própria página, não
+em `app/layout.tsx`) e aplicada só ao `<main>` de exatamente duas páginas:
+`/solucoes/dashboards-e-relatorios` e `/solucoes/inteligencia-de-mercado`.
+Reservada só para exibição de números/dados (KPIs, séries, timestamps) —
+nunca para título, corpo ou navegação. É uma exceção deliberada e limitada
+a essas duas páginas; nenhuma outra página deve carregar uma fonte própria
+sem passar por essa mesma decisão documentada aqui.
 
 ## 4. Elevation
 

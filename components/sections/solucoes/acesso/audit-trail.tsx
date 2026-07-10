@@ -36,6 +36,7 @@ export function AuditTrail() {
   const [logs, setLogs] = useState<Log[]>([]);
   const cursor = useRef(0);
   const nextId = useRef(0);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const seed: Log[] = POOL.slice(0, 4).map((l) => ({
@@ -45,19 +46,44 @@ export function AuditTrail() {
     }));
     setLogs(seed);
     cursor.current = 4;
+  }, []);
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+  // Só roda o feed "ao vivo" enquanto o painel está visível — evita
+  // re-renders fora de tela (mesmo padrão de components/ui/blocked-counter.tsx).
+  useEffect(() => {
+    const el = panelRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const t = setInterval(() => {
-      const item = POOL[cursor.current % POOL.length];
-      cursor.current++;
-      setLogs((prev) => [
-        ...prev.slice(-7),
-        { ...item, id: nextId.current++, time: clock() },
-      ]);
-    }, 1900);
-    return () => clearInterval(t);
+    let interval: ReturnType<typeof setInterval> | undefined;
+    const stop = () => {
+      if (interval) clearInterval(interval);
+      interval = undefined;
+    };
+    const start = () => {
+      if (interval) return;
+      interval = setInterval(() => {
+        const item = POOL[cursor.current % POOL.length];
+        cursor.current++;
+        setLogs((prev) => [
+          ...prev.slice(-7),
+          { ...item, id: nextId.current++, time: clock() },
+        ]);
+      }, 1900);
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) start();
+        else stop();
+      },
+      { threshold: 0.2 }
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      stop();
+    };
   }, []);
 
   return (
@@ -79,7 +105,10 @@ export function AuditTrail() {
           </FadeIn>
 
           <FadeIn delay={0.15}>
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#050608] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)]">
+            <div
+              ref={panelRef}
+              className="overflow-hidden rounded-2xl border border-white/10 bg-[#050608] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)]"
+            >
               <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
                 <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
                 <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
